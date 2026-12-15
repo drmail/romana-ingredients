@@ -38,7 +38,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/drmail/romana-ingredients.git"
+    "url": "git+https://github.com/drmail/romana-ingredients.git"
   },
   "homepage": "https://github.com/drmail/romana-ingredients#readme",
   "bugs": {
