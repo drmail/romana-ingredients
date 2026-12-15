@@ -1,0 +1,51 @@
+{
+  "name": "romana-ingredients",
+  "version": "1.0.0",
+  "description": "Zero-dependency canonical Romanian culinary ingredient taxonomy (636 ingredients, 27 categories, diacritic-insensitive aliases) and Romanian kitchen unit conversion utilities.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./units": {
+      "types": "./src/units.d.ts",
+      "import": "./src/units.mjs"
+    }
+  },
+  "files": [
+    "data/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "romanian",
+    "ingredients",
+    "culinary",
+    "units",
+    "cooking",
+    "taxonomy",
+    "diacritics",
+    "ro-RO",
+    "esm",
+    "zero-dependencies"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/drmail/romana-ingredients.git"
+  },
+  "homepage": "https://github.com/drmail/romana-ingredients#readme",
+  "bugs": {
+    "url": "https://github.com/drmail/romana-ingredients/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
