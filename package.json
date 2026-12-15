@@ -1,6 +1,6 @@
 {
   "name": "romana-ingredients",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency canonical Romanian culinary ingredient taxonomy (636 ingredients, 27 categories, diacritic-insensitive aliases) and Romanian kitchen unit conversion utilities.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -18,6 +18,7 @@
   "files": [
     "data/",
     "src/",
+    "CHANGELOG.md",
     "LICENSE",
     "README.md"
   ],

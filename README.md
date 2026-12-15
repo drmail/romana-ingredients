@@ -64,6 +64,10 @@ import { normalizeUnit, toBaseUnit, unitsCompatible } from "romana-ingredients/u
 npm test
 ```
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md). Releases are published from GitHub Actions with npm OIDC Trusted Publishing and provenance attestations.
+
 ## License
 
 MIT License — covers exclusively the canonical ingredient taxonomy dataset and unit conversion code in this repository.
