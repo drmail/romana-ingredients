@@ -1,8 +1,16 @@
 # `romana-ingredients`
 
+[![npm version](https://img.shields.io/npm/v/romana-ingredients.svg)](https://www.npmjs.com/package/romana-ingredients)
+[![CI](https://github.com/drmail/romana-ingredients/actions/workflows/ci.yml/badge.svg)](https://github.com/drmail/romana-ingredients/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 Zero-dependency canonical **Romanian culinary ingredient taxonomy** (`636` ingredients across `27` categories, with strict `ro-RO` diacritics and diacritic-insensitive aliases) and **Romanian kitchen unit conversion utilities** (MIT License).
 
 Works in **Node.js >= 18** with full ESM exports and TypeScript definitions (`.d.ts`).
+
+```bash
+npm install romana-ingredients
+```
 
 ---
 
