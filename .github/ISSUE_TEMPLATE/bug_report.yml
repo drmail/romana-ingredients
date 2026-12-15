@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a Romanian ingredient normalization bug, alias collision, or unit conversion issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **romana-ingredients**. Please avoid posting private or sensitive data.
+  - type: input
+    id: version
+    attributes:
+      label: Package version & Node.js version
+      placeholder: "romana-ingredients@1.0.0, Node v22.x"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected ingredient match or unit conversion result.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction (input & expected vs actual output)
+      render: javascript
+    validations:
+      required: true
