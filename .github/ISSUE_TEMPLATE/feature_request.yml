@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new canonical Romanian ingredient, alias, or kitchen unit conversion helper.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or missing ingredient / unit
+      description: Explain what culinary ingredient, diacritic alias, or unit conversion is missing.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed data entry or API
+      description: Provide canonical Romanian spelling using strict comma-below diacritics (ă, â, î, ș, ț — no cedillas) and expected behavior.
+    validations:
+      required: true
