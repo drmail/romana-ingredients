@@ -1,6 +1,9 @@
-export {
+export type {
   UnitDefinition,
   BaseUnitConversion,
+} from "./units.js";
+
+export {
   unitOptions,
   normalizeUnit,
   unitDefinition,

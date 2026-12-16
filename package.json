@@ -1,6 +1,6 @@
 {
   "name": "romana-ingredients",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-dependency canonical Romanian culinary ingredient taxonomy (636 ingredients, 27 categories, diacritic-insensitive aliases) and Romanian kitchen unit conversion utilities.",
   "type": "module",
   "main": "./src/index.mjs",
@@ -23,7 +23,8 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "check:dts-parity": "node scripts/check-dts-parity.mjs",
+    "test": "node scripts/check-dts-parity.mjs && node --test test/*.test.mjs"
   },
   "keywords": [
     "romanian",

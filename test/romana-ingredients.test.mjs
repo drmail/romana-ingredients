@@ -157,8 +157,39 @@ describe("Romanian culinary unit normalization and conversions", () => {
     assert.equal(defaultUnitForIngredient("foi de dafin"), "frunza");
     assert.equal(defaultUnitForIngredient("lapte integral"), "ml");
     assert.equal(defaultUnitForIngredient("făină albă"), "g");
+    assert.equal(defaultUnitForIngredient("ou"), "buc");
     assert.equal(defaultUnitForIngredient("ouă"), "buc");
+    assert.equal(defaultUnitForIngredient("mar"), "buc");
+    assert.equal(defaultUnitForIngredient("măr"), "buc");
     assert.equal(defaultUnitForIngredient(""), null);
+  });
+
+  it("avoids false substring collisions on gouda, couscous, margarina/margarină, and calamar", () => {
+    assert.equal(defaultUnitForIngredient("gouda"), "g");
+    assert.equal(defaultUnitForIngredient("brânză gouda"), "g");
+    assert.equal(defaultUnitForIngredient("couscous"), "g");
+    assert.equal(defaultUnitForIngredient("margarina"), "g");
+    assert.equal(defaultUnitForIngredient("margarină"), "g");
+    assert.equal(defaultUnitForIngredient("calamar"), "g");
+    assert.equal(defaultUnitForIngredient("inele de calamar"), "g");
+    assert.equal(defaultUnitForIngredient("ou"), "buc");
+    assert.equal(defaultUnitForIngredient("ouă"), "buc");
+    assert.equal(defaultUnitForIngredient("mar"), "buc");
+    assert.equal(defaultUnitForIngredient("măr"), "buc");
+  });
+
+  it("is universal ESM (zero node:fs in src/*) and keeps data/ingredients-ro.mjs in 1:1 parity with JSON", async () => {
+    const indexSrc = fs.readFileSync(path.join(PKG_ROOT, "src/index.mjs"), "utf8");
+    const unitsSrc = fs.readFileSync(path.join(PKG_ROOT, "src/units.mjs"), "utf8");
+    assert.equal(/\bnode:fs\b|\breadFileSync\b/.test(indexSrc), false, "src/index.mjs must not import node:fs");
+    assert.equal(/\bnode:/.test(unitsSrc), false, "src/units.mjs must not import node:*");
+
+    const jsonData = JSON.parse(fs.readFileSync(path.join(PKG_ROOT, "data/ingredients-ro.json"), "utf8"));
+    const esmMod = await import("../data/ingredients-ro.mjs");
+    assert.deepEqual(esmMod.default, jsonData);
+
+    const indexDts = fs.readFileSync(path.join(PKG_ROOT, "src/index.d.ts"), "utf8");
+    assert.match(indexDts, /export\s+type\s*\{\s*UnitDefinition,\s*BaseUnitConversion,?\s*\}/);
   });
 
   it("has clean package hygiene (UTF-8 without BOM, zero dependencies, zero cedillas in source)", () => {

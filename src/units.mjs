@@ -156,21 +156,24 @@ export const defaultUnitForIngredient = (value) => {
 
   if (!text) return null;
   const padded = ` ${text} `;
-  const has = (...terms) => terms.some((term) => padded.includes(` ${term} `) || text.includes(term));
+  const has = (...terms) => terms.some((term) => padded.includes(` ${term} `));
 
-  if (has("usturoi", "catel de usturoi")) return "catel";
+  if (has("usturoi", "catel de usturoi", "catei de usturoi")) return "catel";
 
   if (has("patrunjel", "marar", "leustean", "coriandru verde", "ceapa verde")) return "legatura";
   if (has("rozmarin", "cimbru proaspat")) return "fir";
   if (has("foaie de dafin", "foi de dafin", "dafin")) return "frunza";
 
   if (has(
-    "ou", "oua", "rosie", "rosii", "cartof", "cartofi", "ceapa", "ardei",
-    "castravete", "morcov", "dovlecel", "vanata", "vinete", "mar", "mere",
-    "para", "pere", "portocala", "lamaie", "banana", "kiwi", "avocado",
-    "grapefruit", "mandarina", "piersica", "nectarina", "pruna", "caisa",
-    "mango", "rodie", "gutuie", "sfecla", "varza", "salata verde",
-    "conopida", "dovleac", "paine", "lipie", "tortilla",
+    "ou", "oua", "rosie", "rosii", "cartof", "cartofi", "ceapa", "cepe", "ardei",
+    "castravete", "castraveti", "morcov", "morcovi", "dovlecel", "dovlecei",
+    "vanata", "vinete", "mar", "mere", "para", "pere", "portocala", "portocale",
+    "lamaie", "lamai", "banana", "banane", "kiwi", "avocado",
+    "grapefruit", "mandarina", "mandarine", "piersica", "piersici",
+    "nectarina", "nectarine", "pruna", "prune", "caisa", "caise",
+    "mango", "rodie", "rodii", "gutuie", "gutui", "sfecla", "sfecle",
+    "varza", "verze", "salata verde", "conopida", "dovleac",
+    "paine", "lipie", "lipii", "tortilla", "tortille",
   )) return "buc";
 
   if (has(
@@ -183,16 +186,17 @@ export const defaultUnitForIngredient = (value) => {
     "ricotta", "mascarpone", "gouda", "cheddar", "emmentaler", "gorgonzola",
     "halloumi", "unt", "margarina", "iaurt", "smantana",
     "pui", "porc", "vita", "vitel", "curcan", "rata", "miel", "iepure",
-    "carne", "somon", "ton", "peste", "cod", "pastrav", "macrou", "sardina",
-    "creveti", "calamar", "midii", "sunca", "salam", "bacon", "carnati",
-    "faina", "malai", "gris", "pesmet", "orez", "paste", "couscous",
+    "carne", "somon", "ton", "peste", "cod", "pastrav", "macrou",
+    "sardina", "sardine", "creveti", "calamar", "calamari", "midii",
+    "sunca", "salam", "bacon", "carnat", "carnati",
+    "faina", "malai", "gris", "pesmet", "orez", "paste", "couscous", "cuscus",
     "bulgur", "quinoa", "ovaz", "fulgi", "fasole", "naut", "linte", "mazare",
     "zahar", "sare", "piper", "boia", "scortisoara", "cacao", "cafea",
     "drojdie", "praf de copt", "bicarbonat", "gelatina",
     "nuca", "nuci", "migdale", "alune", "fistic", "caju", "seminte",
     "ciocolata", "miere", "gem", "dulceata", "magiun",
-    "spanac", "ciuperci", "broccoli", "fasole verde", "porumb",
-    "masline", "capere", "pasta de tomate", "bulion",
+    "spanac", "ciuperca", "ciuperci", "broccoli", "fasole verde", "porumb",
+    "maslina", "masline", "capere", "pasta de tomate", "bulion",
   )) return "g";
 
   return null;

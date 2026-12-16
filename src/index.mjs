@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import rawDataset from "../data/ingredients-ro.mjs";
 
 export {
   normalizeUnit,
@@ -10,10 +10,6 @@ export {
   unitLabel,
   defaultUnitForIngredient,
 } from "./units.mjs";
-
-const rawDataset = JSON.parse(
-  readFileSync(new URL("../data/ingredients-ro.json", import.meta.url), "utf8"),
-);
 
 export const DATASET_VERSION = rawDataset.version;
 export const DATASET_LOCALE = rawDataset.locale;
